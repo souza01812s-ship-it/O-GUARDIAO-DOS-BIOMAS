@@ -799,7 +799,7 @@ const bx=Math.min(w-34,cx+62);bau={x:bx,y:feet-18,w:26,h:18};OVAL(g,bx+18,feet+1
 tronco(cx-66,feet+9,30);tronco(cx+36,feet+9,30);
 const s=sel();pos=[-40,0,40].map((dx,k)=>({x:cx+dx,y:feet-(k==1?5:0),k}));
 for(const c of pos){const off=D.createElement('canvas');off.width=112;off.height=96;HERO(off.getContext('2d'),56,92,c.k,c.x>fx?-1:1,0,4);
-const incl=Math.max(-1,Math.min(1,(c.x-fx)/45));OVAL(g,c.x,c.y+1,13,.5);SILHUETA(g,off,c.x,c.y,56,48,incl*.9,.45,.42);g.drawImage(off,c.x-28,c.y-46,56,48);
+const incl=Math.max(-1,Math.min(1,(c.x-fx)/45));OVAL(g,c.x,c.y+1,13,.5);SILHUETA(g,off,c.x,c.y,56,48,incl*.9,.45,.42);g.drawImage(off,c.x-38,c.y-64,76,66);
 if(c.k==s){const a=c.y-50+Math.round(Math.sin(T*4));q('#ffd23f',c.x-4,a-4,9,3);q('#ffd23f',c.x-2,a-1,5,2);q('#ffd23f',c.x,a+1,1,2)}}
 for(let i=0;i<9;i++){const a=i/9*6.28;q('#6d6f78',fx+Math.cos(a)*13-3,fy+Math.sin(a)*4-1,6,4);q('#9a9ca6',fx+Math.cos(a)*13-2,fy+Math.sin(a)*4-1,3,1)}
 q('#3a2212',fx-10,fy-2,20,3);q('#5a3820',fx-7,fy-4,14,3);
@@ -811,8 +811,145 @@ for(const b of D.querySelectorAll('#camp-barra [data-k]'))b.setAttribute('aria-p
 function guarda(){GUARDA(sel())}
 function monta(){const L=D.querySelector('.lobby-v3 .lobby-hero');if(!L){D.getElementById('roupeiro')?.remove();return}if(L.querySelector('#camp'))return;
 cv=D.createElement('canvas');cv.id='camp';W=0;fundo={};g=cv.getContext('2d');
-cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(bau&&x>=bau.x&&x<=bau.x+bau.w&&y>=bau.y&&y<=bau.y+bau.h)return guarda();const c=pos.find(c=>Math.abs(x-c.x)<15&&y>c.y-38&&y<c.y+4);if(c)escolhe(c.k)};
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(bau&&x>=bau.x&&x<=bau.x+bau.w&&y>=bau.y&&y<=bau.y+bau.h)return guarda();const c=pos.find(c=>Math.abs(x-c.x)<22&&y>c.y-58&&y<c.y+5);if(c)escolhe(c.k)};
 const b=D.createElement('div');b.id='camp-barra';nomes.forEach((n,k)=>{const x=D.createElement('button');x.textContent=n;x.dataset.k=k;x.onclick=()=>escolhe(k);b.append(x)});
 const v=D.createElement('button');v.textContent='Trocar roupa';v.className='vestir';v.onclick=guarda;b.append(v);L.append(cv,b);requestAnimationFrame(desenha)}
 new MutationObserver(monta).observe(D.getElementById('root'),{childList:true,subtree:true});monta()})();
-</script></body></html>
+</script>
+<style id="correcoes-mobile-tablet-v2">
+/* LOBBY: adaptação real para telas pequenas e tablets */
+body .lobby-v3 #camp-barra{
+  position:absolute!important;z-index:5!important;
+  top:50%!important;right:max(10px,env(safe-area-inset-right))!important;
+  left:auto!important;bottom:auto!important;
+  transform:translateY(-50%)!important;
+  width:clamp(112px,16vw,178px)!important;max-width:none!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;
+  gap:9px!important;padding:8px!important;
+  background:#071b1bd9;border:2px solid #d6a84f;border-radius:8px;
+}
+body .lobby-v3 #camp-barra button[data-k],
+body #roupeiro .quem{display:none!important}
+body .lobby-v3 #camp-barra button{
+  width:100%!important;min-height:42px!important;
+  padding:8px 7px!important;font-size:clamp(11px,1.2vw,15px)!important;
+  white-space:normal;line-height:1.15;
+}
+body .lobby-v3 .hero-copy{max-width:min(340px,calc(100% - 150px))!important}
+body .lobby-v3 .hero-art{left:45%!important}
+body .lobby-v3 .personagem-destaque canvas{
+  height:58vh!important;width:auto!important;max-width:42vw!important;
+}
+@media(max-width:800px){
+  body .lobby-v3 #camp-barra{
+    top:50%!important;right:max(6px,env(safe-area-inset-right))!important;
+    left:auto!important;bottom:auto!important;
+    width:clamp(104px,20vw,142px)!important;
+    transform:translateY(-50%)!important;
+  }
+  body .lobby-v3 #camp-barra button{min-height:38px!important;font-size:11px!important}
+  body .lobby-v3 .hero-copy{
+    left:10px!important;bottom:10px!important;
+    width:min(300px,calc(100% - 126px))!important;
+  }
+  body .lobby-v3 .hero-art{left:43%!important;bottom:12vh!important}
+}
+@media(max-width:560px){
+  body .lobby-v3 .hero-art{left:40%!important;bottom:15vh!important}
+  body .lobby-v3 .personagem-destaque canvas{
+    height:43vh!important;max-width:38vw!important;
+  }
+  body .lobby-v3 .hero-copy{width:calc(100% - 124px)!important}
+  body .lobby-v3 #camp-barra{width:108px!important;padding:5px!important;gap:6px!important}
+  body .lobby-v3 #camp-barra button{padding:7px 4px!important;font-size:10px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  body .lobby-v3 #camp-barra{top:50%!important;right:8px!important;width:116px!important}
+  body .lobby-v3 .personagem-destaque canvas{height:60vh!important;max-width:34vw!important}
+  body .lobby-v3 .hero-art{left:43%!important;bottom:7vh!important}
+  body .lobby-v3 .hero-copy{left:10px!important;bottom:10px!important;width:min(260px,calc(100% - 140px))!important}
+}
+/* QUIZ: alternativas uniformes e botões de ação proporcionais */
+body .carta .corpo{min-width:0!important;display:flex;flex-direction:column;gap:7px}
+body .carta .corpo h2{font-size:clamp(15px,2.2vw,22px)!important;line-height:1.25!important}
+body .carta .corpo button.alt{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  align-items:center!important;gap:10px!important;
+  width:100%!important;height:clamp(42px,7.2vh,58px)!important;
+  min-height:clamp(42px,7.2vh,58px)!important;max-height:58px!important;
+  margin:2px 0!important;padding:6px 10px!important;
+  font-size:clamp(12px,1.45vw,17px)!important;
+  line-height:1.15!important;text-align:left!important;
+  white-space:normal!important;overflow:hidden!important;
+}
+body .carta .corpo button.alt i{
+  display:grid;place-items:center;width:28px;height:28px;
+  font-size:14px!important;flex:none;
+}
+body .carta .corpo button.dica{
+  width:100%!important;min-height:36px!important;height:38px!important;
+  margin:3px 0 0!important;padding:6px 10px!important;
+  font-size:clamp(11px,1.25vw,14px)!important;line-height:1.1!important;
+}
+@media(max-width:600px){
+  body .carta{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+  body .carta .corpo{padding:8px!important;gap:5px}
+  body .carta .corpo button.alt{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:12px!important;grid-template-columns:28px minmax(0,1fr)!important;gap:7px!important;padding:5px 7px!important}
+  body .carta .corpo button.alt i{width:24px;height:24px;font-size:12px!important}
+  body .carta .corpo button.dica{height:34px!important;min-height:34px!important;font-size:11px!important}
+}
+/* HUD: vida à esquerda, itens centralizados e pausa à direita.
+   A placa antiga continha o nome da região e é removida. */
+body .jogo .hud{
+  position:absolute!important;z-index:8!important;
+  top:max(7px,env(safe-area-inset-top))!important;
+  left:max(8px,env(safe-area-inset-left))!important;
+  right:max(8px,env(safe-area-inset-right))!important;
+  display:grid!important;grid-template-columns:1fr auto 1fr!important;
+  align-items:start!important;gap:8px!important;padding:0!important;
+  pointer-events:none;
+}
+body .jogo .hud .coracoes{grid-column:1;justify-self:start;pointer-events:auto;gap:4px}
+body .jogo .hud .placa{display:none!important}
+body .jogo .hud>button{
+  grid-column:3;justify-self:end;pointer-events:auto;
+  width:42px!important;height:40px!important;min-height:40px!important;
+  padding:4px!important;font-size:15px!important;
+}
+body .jogo .mochila{
+  position:absolute!important;z-index:8!important;
+  top:max(7px,env(safe-area-inset-top))!important;
+  left:50%!important;right:auto!important;bottom:auto!important;
+  transform:translateX(-50%)!important;transform-origin:top center!important;
+  display:flex!important;justify-content:center!important;gap:5px!important;
+  width:max-content!important;max-width:55vw!important;
+  padding:4px!important;margin:0!important;
+  background:#071b1bd9!important;border:2px solid #d6a84f!important;
+}
+body .jogo .mochila button{
+  width:52px!important;height:48px!important;min-height:48px!important;
+  padding:2px!important;font-size:18px!important;
+}
+body .jogo .mochila button small{font-size:9px!important;line-height:1}
+body .jogo .mochila button b{font-size:11px!important}
+body .jogo .controles{z-index:7!important}
+body .jogo .coracoes i{width:25px!important;height:23px!important}
+@media(max-width:700px){
+  body .jogo .hud{top:max(5px,env(safe-area-inset-top))!important}
+  body .jogo .hud>button{width:36px!important;height:36px!important;min-height:36px!important}
+  body .jogo .coracoes i{width:21px!important;height:19px!important}
+  body .jogo .mochila{gap:3px!important;padding:3px!important;max-width:58vw!important}
+  body .jogo .mochila button{width:43px!important;height:42px!important;min-height:42px!important;font-size:16px!important}
+  body .jogo .mochila button small{font-size:8px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  body .jogo .hud{top:max(4px,env(safe-area-inset-top))!important}
+  body .jogo .mochila{top:max(4px,env(safe-area-inset-top))!important}
+  body .jogo .mochila button{width:42px!important;height:38px!important;min-height:38px!important}
+  body .jogo .hud>button{width:34px!important;height:34px!important;min-height:34px!important}
+  body .jogo .coracoes i{width:20px!important;height:18px!important}
+}
+</style>
+</body></html>
